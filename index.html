@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcenaria Silva - Móveis Planejados e Artesanais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-principal: #556B2F; /* Verde Oliva Escuro */
+            --cor-secundaria: #6B8E23; /* Verde Oliva */
+            --cor-texto: #333;
+            --cor-fundo-claro: #F0F5E9; /* Verde-claro quase branco */
+            --cor-fundo-escuro: #3D550C; /* Verde Militar */
+            --cor-acento: #A4B494; /* Verde Acinzentado */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo-claro);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .secao {
+            padding: 60px 0;
+        }
+
+        .secao-fundo-escuro {
+            background-color: var(--cor-fundo-escuro);
+            color: #fff;
+        }
+        
+        .secao-fundo-escuro h2,
+        .secao-fundo-escuro p {
+            color: #fff;
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--cor-principal);
+        }
+
+        h2 {
+            font-size: 2.5em;
+        }
+
+        p {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://placehold.co/1920x1080/6B8E23/FFFFFF') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-conteudo {
+            max-width: 800px;
+        }
+
+        .hero-conteudo h1 {
+            font-size: 3.5em;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        
+        .hero-conteudo p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--cor-acento);
+            color: var(--cor-fundo-escuro);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--cor-principal);
+            color: #fff;
+        }
+
+        /* Sobre e Outras Secoes */
+        .grid-layout {
+            display: grid;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        /* Layout para Produtos e Benefícios */
+        .cards-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .card h3 {
+            color: var(--cor-principal);
+            margin-bottom: 15px;
+        }
+        
+        .card p {
+            text-align: left;
+        }
+
+        .icon {
+            font-size: 2.5em;
+            color: var(--cor-acento);
+            margin-bottom: 10px;
+        }
+
+        .galeria-produtos {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .galeria-produtos img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .galeria-produtos img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Formulário de Contato */
+        #contato form {
+            display: flex;
+            flex-direction: column;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        #contato label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        #contato input, #contato textarea {
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        #contato button {
+            background-color: var(--cor-principal);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+        }
+        
+        #contato button:hover {
+            background-color: var(--cor-secundaria);
+        }
+        
+        /* Rodapé */
+        footer {
+            background-color: var(--cor-texto);
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* --- Responsividade --- */
+
+        /* Tablets */
+        @media (min-width: 768px) {
+            .cards-flex {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .card {
+                flex-basis: calc(50% - 10px); /* 2 cards por linha */
+            }
+            
+            .galeria-produtos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Desktops */
+        @media (min-width: 1024px) {
+            .hero-conteudo h1 {
+                font-size: 4em;
+            }
+            
+            .cards-flex {
+                flex-direction: row;
+                flex-wrap: nowrap;
+            }
+            
+            .card {
+                flex-basis: calc(33.33% - 13.33px); /* 3 cards por linha */
+            }
+            
+            .galeria-produtos {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Faixa 1: Cabeçalho e Introdução (Hero) -->
+    <header id="hero">
+        <div class="hero-conteudo">
+            <h1>Marcenaria Silva</h1>
+            <p>Transformando a beleza da madeira em realidade para sua casa.</p>
+            <a href="#contato" class="btn">Solicite seu Orçamento</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Faixa 2: Sobre a Empresa -->
+        <section id="sobre" class="secao container">
+            <h2>Nossa Paixão pela Madeira</h2>
+            <p>Na Marcenaria Silva, cada peça é criada com dedicação e o mais alto padrão de qualidade. Valorizamos a tradição artesanal e a inovação para produzir móveis que contam histórias e duram por gerações. Nosso compromisso é com a sua satisfação, do projeto à entrega.</p>
+        </section>
+
+        <!-- Faixa 3: Produtos e Serviços -->
+        <section id="produtos" class="secao secao-fundo-escuro">
+            <div class="container">
+                <h2>Produtos e Serviços</h2>
+                <p>Oferecemos uma variedade de soluções para transformar o seu espaço. Conheça um pouco do que fazemos:</p>
+                <div class="galeria-produtos">
+                    <img src="https://placehold.co/600x400/556B2F/FFFFFF?text=Móvel+de+Sala" alt="Móvel de sala planejado">
+                    <img src="https://placehold.co/600x400/6B8E23/FFFFFF?text=Cozinha+Planejada" alt="Cozinha planejada de madeira">
+                    <img src="https://placehold.co/600x400/556B2F/FFFFFF?text=Porta+Macica" alt="Porta de madeira maciça">
+                    <img src="https://placehold.co/600x400/6B8E23/FFFFFF?text=Rack+Personalizado" alt="Rack de TV personalizado">
+                    <img src="https://placehold.co/600x400/556B2F/FFFFFF?text=Guarda+Roupa" alt="Guarda-roupa sob medida">
+                    <img src="https://placehold.co/600x400/6B8E23/FFFFFF?text=Mesa+de+Jantar" alt="Mesa de jantar de madeira">
+                </div>
+            </div>
+        </section>
+
+        <!-- Faixa 4: Vantagens e Benefícios -->
+        <section id="beneficios" class="secao container">
+            <h2>Por que escolher a Marcenaria Silva?</h2>
+            <p>Nossos diferenciais que garantem a melhor experiência e resultado para seu projeto:</p>
+            <div class="cards-flex">
+                <div class="card">
+                    <p class="icon">🔨</p>
+                    <h3>Qualidade Superior</h3>
+                    <p>Utilizamos apenas madeiras nobres e materiais de alta qualidade para garantir durabilidade e beleza inigualável.</p>
+                </div>
+                <div class="card">
+                    <p class="icon">📐</p>
+                    <h3>Móveis Sob Medida</h3>
+                    <p>Cada projeto é único, feito sob medida para se adaptar perfeitamente ao seu espaço e estilo pessoal.</p>
+                </div>
+                <div class="card">
+                    <p class="icon">🎨</p>
+                    <h3>Acabamento Impecável</h3>
+                    <p>Nosso acabamento detalhado realça a beleza natural da madeira, conferindo um toque de elegância e sofisticação.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Faixa 5: Contato e Formulário -->
+        <section id="contato" class="secao secao-fundo-escuro">
+            <div class="container">
+                <h2>Transforme sua Ideia em Realidade</h2>
+                <p>Preencha o formulário abaixo para solicitar um orçamento ou tirar suas dúvidas. Retornaremos o mais breve possível!</p>
+                <form action="#" method="POST">
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome" required>
+                    
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+                    
+                    <label for="telefone">Telefone:</label>
+                    <input type="tel" id="telefone" name="telefone">
+
+                    <label for="mensagem">Sua Mensagem / Descrição do Projeto:</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+                    
+                    <button type="submit">Enviar Mensagem</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Marcenaria Silva. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    
+</body>
+</html>
